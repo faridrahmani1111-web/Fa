@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آزمون علوم هشتم - فصل ۵ تا ۸</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazirmatn', 'Tahoma', 'Segoe UI', sans-serif; }
+    body { background: #eef2f7; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 30px 15px; }
+    .container { max-width: 850px; width: 100%; background: #ffffff; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); padding: 30px 35px 40px; }
+    .header { text-align: center; border-bottom: 2px solid #d0dbe8; padding-bottom: 20px; margin-bottom: 25px; }
+    .header h1 { font-size: 1.7rem; color: #1e3a5f; margin-bottom: 8px; }
+    .header .sub { color: #4a6a8a; font-size: 1rem; }
+    .designer { text-align: center; font-size: 0.95rem; color: #6b7f95; margin-top: 8px; font-weight: 500; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; padding: 10px 15px; background: #f4f8fe; border-radius: 14px; border: 1px solid #cddff1; }
+    .timer { font-weight: 700; font-size: 1.3rem; color: #1e3a5f; display: flex; align-items: center; gap: 8px; }
+    .timer.warning { color: #c0392b; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .student-box { background: #f4f8fe; border: 1px solid #cddff1; border-radius: 16px; padding: 22px 25px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .student-box label { font-weight: 600; color: #1e3a5f; font-size: 1rem; }
+    .student-box input { padding: 12px 16px; border: 1px solid #b8cde0; border-radius: 12px; font-size: 1rem; outline: none; transition: 0.25s; }
+    .student-box input:focus { border-color: #3b7dbd; box-shadow: 0 0 0 3px rgba(59,125,189,0.15); }
+    .student-box input::placeholder { color: #9aafc4; }
+    .start-hint { font-size: 0.85rem; color: #6b7f95; margin-top: 4px; }
+    .quiz { display: none; }
+    .question-card { background: #ffffff; border: 1px solid #e0e8f2; border-radius: 16px; padding: 20px 22px; margin-bottom: 18px; transition: 0.2s; }
+    .question-card:hover { border-color: #b8cde0; }
+    .q-title { font-weight: 600; font-size: 1.02rem; color: #1e3a5f; margin-bottom: 14px; display: flex; gap: 8px; line-height: 1.7; }
+    .q-number { background: #1e3a5f; color: #fff; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; margin-top: 2px; }
+    .options { display: flex; flex-direction: column; gap: 9px; padding-right: 4px; }
+    .option { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 10px 14px; border-radius: 12px; border: 1px solid transparent; transition: 0.2s; font-size: 0.97rem; color: #2c4056; line-height: 1.6; }
+    .option:hover { background: #f4f8fe; }
+    .option input[type="radio"] { appearance: none; width: 20px; height: 20px; border: 2px solid #9aafc4; border-radius: 50%; flex-shrink: 0; cursor: pointer; transition: 0.2s; position: relative; }
+    .option input[type="radio"]:checked { border-color: #1e6bb5; background: #1e6bb5; }
+    .option input[type="radio"]:checked::after { content: ''; width: 8px; height: 8px; background: #fff; border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .option.correct { background: #dff0e6; border-color: #2e7d4f; }
+    .option.correct input[type="radio"] { border-color: #2e7d4f; background: #2e7d4f; }
+    .option.incorrect { background: #fce4e4; border-color: #c0392b; }
+    .option.incorrect input[type="radio"] { border-color: #c0392b; background: #c0392b; }
+    .btn-group { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+    .btn { padding: 13px 28px; border: none; border-radius: 14px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.25s; flex: 1; min-width: 150px; }
+    .btn-check { background: #1e6bb5; color: #fff; }
+    .btn-check:hover { background: #155a9e; }
+    .btn-reset { background: #e0e8f2; color: #1e3a5f; }
+    .btn-reset:hover { background: #cddff1; }
+    .result-box { margin-top: 22px; padding: 18px 22px; border-radius: 14px; font-size: 1.05rem; font-weight: 600; text-align: center; display: none; }
+    .result-box.show { display: block; }
+    .result-good { background: #dff0e6; color: #1e5e3a; border: 1px solid #9ed4b8; }
+    .result-mid { background: #fff8e1; color: #7a5c00; border: 1px solid #f0d98c; }
+    .result-low { background: #fce4e4; color: #8b1a1a; border: 1px solid #f0a8a8; }
+    .screenshot-note { margin-top: 14px; padding: 12px 16px; background: #fff8e1; border: 1px dashed #f0b429; border-radius: 12px; color: #7a5c00; font-size: 0.95rem; text-align: center; display: none; }
+    .screenshot-note.show { display: block; }
+    .footer { text-align: center; margin-top: 30px; font-size: 0.9rem; color: #8a9db2; border-top: 1px solid #e0e8f2; padding-top: 18px; }
+    .footer strong { color: #1e3a5f; }
+    @media (max-width: 600px) {
+      .container { padding: 20px 16px 28px; }
+      .header h1 { font-size: 1.3rem; }
+      .q-title { font-size: 0.95rem; }
+      .option { font-size: 0.9rem; padding: 8px 10px; }
+      .timer { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>آزمون علوم تجربی پایه هشتم</h1>
+    <div class="sub">فصل ۵ (حس و حرکت) تا فصل ۸ (تولید مثل در جانداران)</div>
+    <div class="designer">طراح: مهندس رحمانی</div>
+  </div>
+
+  <div class="top-bar">
+    <div class="timer" id="timerDisplay">⏱ ۱۵:۰۰</div>
+    <div style="font-size:0.9rem;color:#4a6a8a;">زمان باقی‌مانده</div>
+  </div>
+
+  <div class="student-box">
+    <label for="studentName">نام و نام خانوادگی دانش‌آموز:</label>
+    <input type="text" id="studentName" placeholder="مثلاً: علی محمدی" autocomplete="off">
+
+    <label for="studentClass">کلاس:</label>
+    <input type="text" id="studentClass" placeholder="مثلاً: هشتم ۱" autocomplete="off">
+
+    <div class="start-hint">با وارد کردن نام، آزمون و تایمر ۱۵ دقیقه‌ای آغاز می‌شود.</div>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <div id="questionsContainer"></div>
+    <div class="btn-group">
+      <button class="btn btn-check" id="checkBtn">مشاهده نتیجه</button>
+      <button class="btn btn-reset" id="resetBtn">شروع مجدد</button>
+    </div>
+    <div class="result-box" id="resultBox"></div>
+    <div class="screenshot-note" id="screenshotNote">
+      📸 لطفاً از این نتیجه به همراه نام و کلاس خود <strong>اسکرین‌شات</strong> بگیرید و برای طراح (مهندس رحمانی) ارسال کنید.
+    </div>
+  </div>
+
+  <div class="footer">
+    طراحی شده توسط <strong>مهندس رحمانی</strong> | کتاب علوم تجربی پایه هشتم - آموزش و پرورش جمهوری اسلامی ایران
+  </div>
+</div>
+
+<script>
+  const questions = [
+    // ================== فصل ۵: حس و حرکت (۸ سوال) ==================
+    {
+      q: "محرک چیست؟",
+      options: [
+        "عاملی که بر بدن اثر می‌گذارد و باعث ایجاد پیام عصبی می‌شود.",
+        "اندامی که محرک را دریافت می‌کند.",
+        "نوعی یاخته عصبی که پیام را منتقل می‌کند.",
+        "ماده شیمیایی که از غدد ترشح می‌شود."
+      ],
+      answer: 0
+    },
+    {
+      q: "کدام‌یک از اندام‌های زیر جزء مهم‌ترین اندام‌های حسی بدن نیست؟",
+      options: ["چشم", "گوش", "کبد", "پوست"],
+      answer: 2
+    },
+    {
+      q: "سلول‌های گیرنده نور در کدام قسمت چشم قرار دارند؟",
+      options: ["صلبیه", "مشیمیه", "شبکیه", "زلالیه"],
+      answer: 2
+    },
+    {
+      q: "وظیفه گیرنده‌های استوانه‌ای چشم چیست؟",
+      options: [
+        "تشخیص رنگ‌های مختلف",
+        "دید در نور کم و سیاه و سفید",
+        "تنظیم مقدار نور ورودی به چشم",
+        "تولید اشک برای مرطوب نگه داشتن چشم"
+      ],
+      answer: 1
+    },
+    {
+      q: "مرکز شنوایی در کدام قسمت قشر مخ قرار دارد؟",
+      options: ["پس‌سری", "گیجگاهی", "آهیانه‌ای", "پیشانی"],
+      answer: 1
+    },
+    {
+      q: "گیرنده‌های بویایی در کدام قسمت بینی قرار دارند؟",
+      options: [
+        "در بخش بالایی و پشتی حفره بینی",
+        "در بخش پایینی و جلویی حفره بینی",
+        "در دیواره‌های خارجی بینی",
+        "در مخاط دهان"
+      ],
+      answer: 0
+    },
+    {
+      q: "غضروف در هنگام رشد با جذب چه موادی سخت و به استخوان تبدیل می‌شود؟",
+      options: [
+        "آهن و منیزیم",
+        "کلسیم و فسفر",
+        "سدیم و پتاسیم",
+        "روی و مس"
+      ],
+      answer: 1
+    },
+    {
+      q: "کدام‌یک از موارد زیر درباره مفاصل صحیح است؟",
+      options: [
+        "مفاصل ثابت هیچ حرکتی ندارند مانند مفاصل جمجمه.",
+        "همه مفاصل بدن متحرک هستند.",
+        "مفاصل فقط در اندام‌های حرکتی وجود دارند.",
+        "مفاصل نیمه‌متحرک فقط در ستون فقرات یافت می‌شوند."
+      ],
+      answer: 0
+    },
+
+    // ================== فصل ۶: تنظیم هورمونی (۷ سوال) ==================
+    {
+      q: "هورمون چیست؟",
+      options: [
+        "ترکیب شیمیایی که از غدد ترشح و وارد خون می‌شود.",
+        "یاخته عصبی که پیام را منتقل می‌کند.",
+        "ماده‌ای که از دستگاه گوارش ترشح می‌شود.",
+        "پروتئینی که در ماهیچه‌ها ذخیره می‌شود."
+      ],
+      answer: 0
+    },
+    {
+      q: "هورمون رشد از کدام غده ترشح می‌شود؟",
+      options: ["تیروئید", "هیپوفیز", "فوق کلیه", "لوزالمعده"],
+      answer: 1
+    },
+    {
+      q: "در ساخته شدن هورمون‌های غده تیروئید کدام عنصر نقش دارد؟",
+      options: ["آهن", "کلسیم", "ید", "روی"],
+      answer: 2
+    },
+    {
+      q: "کدام نوع دیابت بیشتر ارثی است و به میزان ترشح انسولین مرتبط است؟",
+      options: ["دیابت نوع ۱", "دیابت نوع ۲", "دیابت بارداری", "دیابت بی‌مزه"],
+      answer: 0
+    },
+    {
+      q: "هورمون‌های غده فوق کلیه در شرایط استرس چه تأثیری بر بدن دارند؟",
+      options: [
+        "کاهش قند خون و ضربان قلب",
+        "افزایش قند خون، فشار خون و ضربان قلب",
+        "کاهش فشار خون و افزایش آرامش",
+        "توقف کامل فعالیت‌های بدن"
+      ],
+      answer: 1
+    },
+    {
+      q: "غده پاراتیروئید با تأثیر بر کدام اندام‌ها کلسیم خون را تنظیم می‌کند؟",
+      options: [
+        "فقط استخوان‌ها",
+        "روده، کلیه و استخوان",
+        "کبد و طحال",
+        "ریه و قلب"
+      ],
+      answer: 1
+    },
+    {
+      q: "کدام گزینه درباره تفاوت تنظیم عصبی و هورمونی صحیح است؟",
+      options: [
+        "تنظیم عصبی سریع‌تر و تنظیم هورمونی کندتر است.",
+        "تنظیم هورمونی سریع‌تر و تنظیم عصبی کندتر است.",
+        "هر دو با سرعت یکسان عمل می‌کنند.",
+        "تنظیم هورمونی فقط در گیاهان دیده می‌شود."
+      ],
+      answer: 0
+    },
+
+    // ================== فصل ۷: الفبای زیست فناوری (۷ سوال) ==================
+    {
+      q: "به صفاتی که از نسلی به نسل دیگر منتقل می‌شوند چه می‌گویند؟",
+      options: ["صفات اکتسابی", "صفات ارثی", "صفات محیطی", "صفات رفتاری"],
+      answer: 1
+    },
+    {
+      q: "کروموزوم‌ها از چه موادی تشکیل شده‌اند؟",
+      options: [
+        "DNA و پروتئین",
+        "لیپید و کربوهیدرات",
+        "RNA و پروتئین",
+        "فقط DNA"
+      ],
+      answer: 0
+    },
+    {
+      q: "ژن چیست؟",
+      options: [
+        "بخشی از DNA که مربوط به صفت خاصی است.",
+        "کل DNA موجود در یک یاخته.",
+        "پروتئینی که کروموزوم را می‌سازد.",
+        "نوعی یاخته جنسی."
+      ],
+      answer: 0
+    },
+    {
+      q: "سلول‌های بدن انسان چند کروموزوم دارند؟",
+      options: ["۲۳", "۴۶", "۴۴", "۹۲"],
+      answer: 1
+    },
+    {
+      q: "در تقسیم میتوز، تعداد کروموزوم‌های یاخته‌های حاصل نسبت به یاخته اولیه چگونه است؟",
+      options: [
+        "نصف می‌شود.",
+        "دو برابر می‌شود.",
+        "یکسان باقی می‌ماند.",
+        "به یک‌چهارم کاهش می‌یابد."
+      ],
+      answer: 2
+    },
+    {
+      q: "زیست‌فناوری چیست؟",
+      options: [
+        "هرگونه فعالیت هوشمندانه انسان در تولید و بهبود محصولات با استفاده از موجودات زنده.",
+        "فقط ساخت داروهای شیمیایی در آزمایشگاه.",
+        "مطالعه fossils و سنگواره‌ها.",
+        "بررسی حرکات زمین و زلزله."
+      ],
+      answer: 0
+    },
+    {
+      q: "کدام‌یک از موارد زیر نمونه‌ای از کاربرد زیست‌فناوری است؟",
+      options: [
+        "تولید انسولین انسانی توسط باکتری",
+        "استخراج نفت از معدن",
+        "ذوب آهن در کوره",
+        "ساخت آلیاژ مس و روی"
+      ],
+      answer: 0
+    },
+
+    // ================== فصل ۸: تولید مثل در جانداران (۸ سوال) ==================
+    {
+      q: "هدف اصلی تولید مثل چیست؟",
+      options: [
+        "حفظ بقای فرد",
+        "حفظ بقای نسل",
+        "رشد بدن",
+        "تأمین انرژی"
+      ],
+      answer: 1
+    },
+    {
+      q: "در تولید مثل غیرجنسی چند والد لازم است؟",
+      options: ["یک والد", "دو والد", "سه والد", "به تعداد فرزندان"],
+      answer: 0
+    },
+    {
+      q: "تقسیم دوتایی در کدام جاندار دیده می‌شود؟",
+      options: ["مخمر", "باکتری", "هیدر", "ستاره دریایی"],
+      answer: 1
+    },
+    {
+      q: "جوانه زدن نوعی تولید مثل غیرجنسی است که در کدام جاندار دیده می‌شود؟",
+      options: ["باکتری", "مخمر", "خزه", "سرخس"],
+      answer: 1
+    },
+    {
+      q: "هاگ‌زایی در کدام گروه از جانداران دیده می‌شود؟",
+      options: ["باکتری‌ها", "قارچ‌ها", "ماهی‌ها", "پرندگان"],
+      answer: 1
+    },
+    {
+      q: "قلمه زدن نوعی روش تکثیر غیرجنسی در کدام‌یک از گیاهان زیر کاربرد دارد؟",
+      options: ["شمعدانی", "توت فرنگی", "درخت سیب", "گیاه خزه"],
+      answer: 0
+    },
+    {
+      q: "در لقاح خارجی، لقاح در کجا انجام می‌شود؟",
+      options: [
+        "داخل بدن جانور ماده",
+        "خارج از بدن جانور ماده",
+        "داخل بدن جانور نر",
+        "داخل تخم پس از تخم‌گذاری"
+      ],
+      answer: 1
+    },
+    {
+      q: "کدام‌یک از جانداران زیر هم تولید مثل جنسی و هم غیرجنسی دارند؟",
+      options: ["انسان", "مخمر", "گاو", "کبوتر"],
+      answer: 1
+    }
+  ];
+
+  // ================== متغیرهای اصلی ==================
+  const container = document.getElementById('questionsContainer');
+  const quizDiv = document.getElementById('quiz');
+  const resultBox = document.getElementById('resultBox');
+  const screenshotNote = document.getElementById('screenshotNote');
+  const checkBtn = document.getElementById('checkBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const studentNameInput = document.getElementById('studentName');
+  const studentClassInput = document.getElementById('studentClass');
+  const timerDisplay = document.getElementById('timerDisplay');
+
+  let timerInterval = null;
+  let timeLeft = 15 * 60;
+  let timerStarted = false;
+  let quizFinished = false;
+
+  function renderQuestions() {
+    container.innerHTML = '';
+    questions.forEach((q, index) => {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.dataset.index = index;
+
+      const title = document.createElement('div');
+      title.className = 'q-title';
+      title.innerHTML = `<span class="q-number">${index + 1}</span><span>${q.q}</span>`;
+      card.appendChild(title);
+
+      const optionsDiv = document.createElement('div');
+      optionsDiv.className = 'options';
+
+      q.options.forEach((opt, optIndex) => {
+        const label = document.createElement('label');
+        label.className = 'option';
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = `q${index}`;
+        radio.value = optIndex;
+        const span = document.createElement('span');
+        span.textContent = opt;
+        label.appendChild(radio);
+        label.appendChild(span);
+        optionsDiv.appendChild(label);
+      });
+
+      card.appendChild(optionsDiv);
+      container.appendChild(card);
+    });
+  }
+
+  function formatTime(seconds) {
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  }
+
+  function updateTimerDisplay() {
+    timerDisplay.textContent = `⏱ ${formatTime(timeLeft)}`;
+    if (timeLeft <= 60) {
+      timerDisplay.classList.add('warning');
+    } else {
+      timerDisplay.classList.remove('warning');
+    }
+  }
+
+  function startTimer() {
+    if (timerStarted) return;
+    timerStarted = true;
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      updateTimerDisplay();
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timeUp();
+      }
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    timerStarted = false;
+  }
+
+  function resetTimer() {
+    stopTimer();
+    timeLeft = 15 * 60;
+    updateTimerDisplay();
+    timerDisplay.classList.remove('warning');
+  }
+
+  function timeUp() {
+    if (quizFinished) return;
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+    checkBtn.disabled = true;
+    finishQuiz(true);
+    resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    alert('⏰ زمان آزمون به پایان رسید! پاسخ‌های شما به صورت خودکار بررسی شد.');
+  }
+
+  function finishQuiz(auto = false) {
+    quizFinished = true;
+    const name = studentNameInput.value.trim() || 'بدون نام';
+    const className = studentClassInput.value.trim() || 'نامشخص';
+    let correctCount = 0;
+
+    questions.forEach((q, index) => {
+      const card = container.querySelector(`.question-card[data-index="${index}"]`);
+      if (!card) return;
+      const options = card.querySelectorAll('.option');
+      const selected = card.querySelector(`input[name="q${index}"]:checked`);
+      const selectedValue = selected ? parseInt(selected.value) : -1;
+
+      options.forEach(opt => opt.classList.remove('correct', 'incorrect'));
+
+      if (selectedValue === q.answer) {
+        correctCount++;
+        if (selectedValue >= 0) options[q.answer].classList.add('correct');
+      } else {
+        if (selectedValue >= 0) options[selectedValue].classList.add('incorrect');
+        options[q.answer].classList.add('correct');
+      }
+      card.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+    });
+
+    const total = questions.length;
+    const percentage = Math.round((correctCount / total) * 100);
+
+    let resultClass = '';
+    let message = '';
+
+    if (percentage >= 80) {
+      resultClass = 'result-good';
+      message = `عالی ${name} عزیز (کلاس ${className})! 🌟 تعداد ${correctCount} پاسخ صحیح از ${total} سوال (${percentage}%)`;
+    } else if (percentage >= 50) {
+      resultClass = 'result-mid';
+      message = `خوب ${name} جان (کلاس ${className})! 👍 تعداد ${correctCount} پاسخ صحیح از ${total} سوال (${percentage}%)`;
+    } else {
+      resultClass = 'result-low';
+      message = `${name} عزیز (کلاس ${className})، تعداد ${correctCount} پاسخ صحیح از ${total} سوال (${percentage}%) - نیاز به مطالعه بیشتر داری.`;
+    }
+
+    resultBox.className = `result-box show ${resultClass}`;
+    resultBox.textContent = message;
+    screenshotNote.classList.add('show');
+
+    if (!auto) {
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function resetQuiz() {
+    resetTimer();
+    quizFinished = false;
+
+    document.querySelectorAll('input[type="radio"]').forEach(r => {
+      r.checked = false;
+      r.disabled = false;
+    });
+    document.querySelectorAll('.option').forEach(el => {
+      el.classList.remove('correct', 'incorrect');
+    });
+
+    resultBox.classList.remove('show');
+    resultBox.textContent = '';
+    resultBox.className = 'result-box';
+    screenshotNote.classList.remove('show');
+
+    checkBtn.disabled = false;
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    studentNameInput.focus();
+  }
+
+  studentNameInput.addEventListener('input', function() {
+    const name = this.value.trim();
+    if (name.length > 0) {
+      if (quizDiv.style.display !== 'block') {
+        quizDiv.style.display = 'block';
+        renderQuestions();
+        resetTimer();
+        startTimer();
+        checkBtn.disabled = false;
+        quizFinished = false;
+        resultBox.classList.remove('show');
+        screenshotNote.classList.remove('show');
+      } else if (!timerStarted && !quizFinished) {
+        startTimer();
+      }
+    } else {
+      quizDiv.style.display = 'none';
+      stopTimer();
+      resetTimer();
+      quizFinished = false;
+    }
+  });
+
+  checkBtn.addEventListener('click', function() {
+    stopTimer();
+    finishQuiz(false);
+  });
+
+  resetBtn.addEventListener('click', function() {
+    resetQuiz();
+    if (studentNameInput.value.trim().length > 0) {
+      quizDiv.style.display = 'block';
+      renderQuestions();
+      resetTimer();
+      startTimer();
+      checkBtn.disabled = false;
+      quizFinished = false;
+      resultBox.classList.remove('show');
+      screenshotNote.classList.remove('show');
+    }
+  });
+
+  renderQuestions();
+  resetTimer();
+  timerDisplay.textContent = `⏱ ${formatTime(timeLeft)}`;
+</script>
+</body>
+</html>
